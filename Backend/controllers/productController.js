@@ -6,7 +6,7 @@ import productModel from "../models/productModel.js"
 const addProduct = async (req, res) => {
     try {
         // get product details from request body
-        const { name, description, price, category, subCategory, sizes, bestSeller } = req.body;
+        const { name, description, price, category, subCategory, sizes, bestseller } = req.body;
 
         //get image from request files
         const image1 = req.files.image1 && req.files.image1[0]
@@ -32,7 +32,7 @@ const addProduct = async (req, res) => {
             category,
             price: Number(price),
             subCategory,
-            bestSeller: bestSeller == "true" ? true : false,
+            bestSeller: bestseller == "true" ? true : false,
             sizes: JSON.parse(sizes),
             image: imagesUrl,
             date: Date.now()
