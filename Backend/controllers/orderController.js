@@ -16,7 +16,7 @@ const placeOrder = async(req, res) => {
             items,
             address,
             amount,
-            paymentMethod,
+            paymentMethod: "COD",
             payment: false,
             date: Date.now()
         }
@@ -49,13 +49,14 @@ const placeOrderStripe = async (req, res) => {
             date: Date.now()
         }
 
-        const newOrder = orderModel.save(orderData)
+        const newOrder = new orderModel(orderData);
+        await newOrder.save();
 
         const line_items = items.map((item) => ({
             price_data: {
                 currency: currency,
                 product_data: {
-                    name: item_name
+                    name: item.name
                 },
                 unit_amount: item.price * 100
             },
@@ -73,11 +74,11 @@ const placeOrderStripe = async (req, res) => {
             quantity: 1
         })
 
-        const session = await stripe.checkout.session.create({
+        const session = await stripe.checkout.sessions.create({
             success_url : `${origin}/verify?success=true&orderId=${newOrder._id}`,
             cancel_url : `${origin}/verify?success=false&orderId=${newOrder._id}`,
             line_items,
-            mode: Payment
+            mode: 'payment'
         })
 
         res.status(200).json({success: true, session_url: session.url})

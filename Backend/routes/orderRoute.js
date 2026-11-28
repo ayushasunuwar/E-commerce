@@ -17,6 +17,6 @@ orderRouter.post('/stripe', authUser, placeOrderStripe)
 orderRouter.post('/userorder', authUser, userOrders)
 
 //verifyStripe
-orderRouter.post('/verifyStrip', authUser, verifyStripe)
+orderRouter.post('/verifyStripe', authUser, verifyStripe)
 
 export default orderRouter;

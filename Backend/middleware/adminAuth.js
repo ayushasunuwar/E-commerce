@@ -3,7 +3,7 @@ import jwt from "jsonwebtoken"
 const adminAuth = async (req, res, next) => {
     try {
         //get token from response header
-        const { token } = req.header;
+        const { token } = req.headers;
 
         //check for token availability
         if (!token) {

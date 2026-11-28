@@ -3,7 +3,6 @@ import validator from "validator"
 import bcrypt from "bcrypt"
 import jwt from "jsonwebtoken"
 
-
 const createToken = (id) => {
     return jwt.sign({id}, process.env.JWT_SECRET)
 }
@@ -94,7 +93,7 @@ const adminLogin = async (req, res) => {
         }
     } catch (error) {
         console.log(error)
-        res.status(500).json({status: false, message: error.message})
+        res.status(500).json({success: false, message: error.message})
     }
 }
 

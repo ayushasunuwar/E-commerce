@@ -41,7 +41,7 @@ const updateCart = async (req, res) => {
 
         cartData[itemId][size] = quantity;
         await userModel.findByIdAndUpdate(userId, {cartData})
-        res.status().json({ success: true, message: "Cart Updated" })
+        res.status(200).json({ success: true, message: "Cart Updated" })
     } catch (error) {
         console.log(error)
         res.status(500).json({ success: false, message: error.message })
